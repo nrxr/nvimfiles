@@ -76,7 +76,7 @@
 
 require("cyberdream").setup({
     -- Set light or dark variant
-    variant = "dark", -- use "light" for the light variant. Also accepts "auto" to set dark or light colors based on the current value of `vim.o.background`
+    variant = "light", -- use "light" for the light variant. Also accepts "auto" to set dark or light colors based on the current value of `vim.o.background`
 
     -- Enable transparent background
     transparent = true,
@@ -108,8 +108,8 @@ require("cyberdream").setup({
         -- Comment = { fg = "#696969", bg = "NONE", italic = true },
 
         -- More examples can be found in `lua/cyberdream/extensions/*.lua`
-      -- CursorLine = { bg = "#DED7EC" },
-      CusorLine = { bg = "#434861" },
+      CursorLine = { bg = "#DED7EC" },
+      -- CusorLine = { bg = "#434861" },
     },
        -- Disable or enable colorscheme extensions
     extensions = {

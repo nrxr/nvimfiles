@@ -75,8 +75,8 @@
 -- vim.cmd.colorscheme "tokyonight"
 
 require("cyberdream").setup({
-    -- Set light or dark variant
-    variant = "light", -- use "light" for the light variant. Also accepts "auto" to set dark or light colors based on the current value of `vim.o.background`
+    -- Follow the terminal background. Use :CyberdreamToggleMode to switch manually.
+    variant = "auto",
 
     -- Enable transparent background
     transparent = true,
@@ -99,19 +99,13 @@ require("cyberdream").setup({
     -- Improve start up time by caching highlights. Generate cache with :CyberdreamBuildCache and clear with :CyberdreamClearCache
     cache = false,
 
-    -- Override highlight groups with your own colour values
-    highlights = {
-        -- Highlight groups to override, adding new groups is also possible
-        -- See `:h highlight-groups` for a list of highlight groups or run `:hi` to see all groups and their current values
+    overrides = function()
+        return {
+            CursorLine = { bg = vim.o.background == "light" and "#DED7EC" or "#434861" },
+        }
+    end,
 
-        -- Example:
-        -- Comment = { fg = "#696969", bg = "NONE", italic = true },
-
-        -- More examples can be found in `lua/cyberdream/extensions/*.lua`
-      CursorLine = { bg = "#DED7EC" },
-      -- CusorLine = { bg = "#434861" },
-    },
-       -- Disable or enable colorscheme extensions
+    -- Disable or enable colorscheme extensions
     extensions = {
         telescope = true,
         notify = true,
